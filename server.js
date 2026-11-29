@@ -52,8 +52,17 @@ app.use(session({
     }
 }));
 
-// Servir archivos estáticos (nuestros archivos HTML, CSS, JS del frontend)
-app.use(express.static(path.join(__dirname)));
+// Servir archivos estáticos con control de caché óptimo para PWA y actualización instantánea
+app.use(express.static(path.join(__dirname), {
+    setHeaders: (res, filePath) => {
+        // Para sw.js, páginas HTML y manifest, desactivar caché del navegador para reflejar cambios al instante
+        if (filePath.endsWith('sw.js') || filePath.endsWith('.html') || filePath.endsWith('manifest.json')) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+        }
+    }
+}));
 
 
 app.use('/api/talleres', talleresRoutes); // <--- Usar

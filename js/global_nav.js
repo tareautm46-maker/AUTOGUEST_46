@@ -6,6 +6,14 @@ if (!window.showToast && !document.getElementById('autoguest-toast-script')) {
     document.head.appendChild(toastScript);
 }
 
+// Auto-cargar el controlador PWA para actualizaciones instantáneas si no está cargado
+if ('serviceWorker' in navigator && !document.getElementById('autoguest-pwa-script')) {
+    const pwaScript = document.createElement('script');
+    pwaScript.id = 'autoguest-pwa-script';
+    pwaScript.src = '/js/pwa.js';
+    document.head.appendChild(pwaScript);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const pathname = window.location.pathname.toLowerCase();
 
